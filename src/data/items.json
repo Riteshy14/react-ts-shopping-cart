@@ -1,0 +1,21 @@
+[{
+    "id":1,
+    "name" : "Book",
+    "price" : 40,
+    "imgUrl" : "/images/book.jpeg"
+},{
+    "id":2,
+    "name" : "Laptop",
+    "price" : 155940,
+    "imgUrl" : "/images/lapotop.jpeg"
+},{
+    "id":3,
+    "name" : "BMW",
+    "price" : 7549999,
+    "imgUrl" : "/images/bmw.jpeg"
+},{
+    "id":4,
+    "name" : "S25 Ultra",
+    "price" : 92000,
+    "imgUrl" : "/images/ultra.jpeg"
+}]

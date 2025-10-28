@@ -3,16 +3,18 @@ import { Home } from './pages/Home'
 import { Store } from './pages/Store'
 import { About } from './pages/About'
 import Navbar  from './component/Navbar'
+import { ShoppingCartProvider } from './context/ShoppingCartContext'
 
 function App(){
   return <>
+  <ShoppingCartProvider>
   <Navbar/>
-  <h1>hii there</h1>
   <Routes>
     <Route path='/' element={<Home/>} />
     <Route path='/store' element={<Store/>} />
     <Route path='/about' element={<About/>} />
   </Routes>
+  </ShoppingCartProvider>
   </>
 }
 

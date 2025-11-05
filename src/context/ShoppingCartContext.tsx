@@ -1,10 +1,16 @@
 import { createContext, useContext, useState } from "react";
+import { ShoppingCart } from "../component/ShoppingCart";
+import { useLocalStorage } from "../hooks/UseLocalStorage";
 
 type ShoppingCartContext ={
+    openCart : ()=> void
+    closeCart : ()=> void
     getItemQuantity : (id:number)=> void
     increaseCartQuantity : (id:number)=> void
     decreaseCartQuantity : (id:number)=> void
     removeFromCart : (id:number)=> void
+    cartQuantity : number
+    cartItems : cartItem[] 
 }
 
 type cartItem={
@@ -19,7 +25,14 @@ export function useShoppingCart() {
 }
 
 export function ShoppingCartProvider({ children }:{children:React.ReactNode}) {
-    const [cartItems, setCartItems] = useState<cartItem[]>([]);
+    const [cartItems, setCartItems] = useLocalStorage<cartItem[]>("shopping-cart",[]);
+    const [isOpen, setisoPen] = useState(false);
+
+
+
+    const openCart = ()=> setisoPen(true);
+    const closeCart = ()=> setisoPen(false);
+    const cartQuantity = cartItems.reduce((quantity, item)=> item.quantity + quantity,0)
 
     function getItemQuantity(id:number){
         return cartItems.find(item => item.id === id ) ?.quantity || 0
@@ -64,8 +77,9 @@ export function ShoppingCartProvider({ children }:{children:React.ReactNode}) {
     }
 
     return (
-        <ShoppingCartContext.Provider value={{getItemQuantity,increaseCartQuantity,decreaseCartQuantity,removeFromCart}}>
+        <ShoppingCartContext.Provider value={{getItemQuantity,increaseCartQuantity,decreaseCartQuantity,removeFromCart,openCart,closeCart,cartItems,cartQuantity}}>
             {children}
+            <ShoppingCart isOpen={isOpen}/>
         </ShoppingCartContext.Provider>
     );
 }

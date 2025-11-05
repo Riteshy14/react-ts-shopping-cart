@@ -12,7 +12,7 @@ export function StoreItem({ id, name, price, imgUrl }: StoreItemProps) {
 
   const {getItemQuantity,decreaseCartQuantity,increaseCartQuantity,removeFromCart} = useShoppingCart()
 
-  const quantity = getItemQuantity(id);
+  const quantity = getItemQuantity(id) ?? 0;
 
   return (
     <div className="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-lg transition transform hover:-translate-y-1 w-full max-w-sm mx-auto">

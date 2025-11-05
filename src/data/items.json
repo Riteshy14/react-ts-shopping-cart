@@ -18,4 +18,16 @@
     "name" : "S25 Ultra",
     "price" : 92000,
     "imgUrl" : "/images/ultra.jpeg"
+},
+{
+    "id":5,
+    "name" : "BMW-m3",
+    "price" : 8549999,
+    "imgUrl" : "/images/bmw.jpeg"
+},
+{
+    "id":6,
+    "name" : "s24 ultra",
+    "price" : 75499,
+    "imgUrl" : "/images/ultra.jpeg"
 }]
